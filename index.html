@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title id="page-title">For Your Eyes Only 💌</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Floating Hearts Background -->
+    <div class="heart-container" id="heart-container"></div>
+
+    <!-- ===================== PAGE 1: LANDING ===================== -->
+    <section class="page" id="page-landing">
+        <div class="landing-bg" id="landing-bg"></div>
+        <div class="landing-overlay"></div>
+        <div class="landing-content">
+            <div class="cinna-badge">☁️</div>
+            <div class="envelope-wrapper" id="open-envelope-btn" title="Click to open">
+                <div class="envelope">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-body">
+                        <div class="envelope-heart">❤️</div>
+                    </div>
+                    <div class="envelope-wings">
+                        <div class="wing-left"></div>
+                        <div class="wing-right"></div>
+                    </div>
+                </div>
+                <p class="tap-hint">tap to open 💌</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== PAGE 2: PASSWORD LOCK ===================== -->
+    <section class="page hidden-page" id="page-lock">
+        <div class="landing-bg" id="lock-bg"></div>
+        <div class="landing-overlay"></div>
+        <div class="lock-content">
+            <p class="for-eyes-label">for your eyes only</p>
+            <h2 class="lock-title" id="lock-title">For Your Eyes Only</h2>
+            <p class="lock-subtitle" id="lock-subtitle">Wrong password. Enter the right one.</p>
+
+            <div class="heart-lock">
+                <div class="heart-lock-shape">
+                    <div class="lock-shackle"></div>
+                    <div class="lock-pin-area">
+                        <div class="pin-boxes" id="pin-boxes">
+                            <div class="pin-box" id="pin-0"><span></span></div>
+                            <div class="pin-box" id="pin-1"><span></span></div>
+                            <div class="pin-box" id="pin-2"><span></span></div>
+                            <div class="pin-box" id="pin-3"><span></span></div>
+                        </div>
+                    </div>
+                    <div class="lock-keypad">
+                        <div class="keypad-row">
+                            <button class="key-btn" data-key="1">1</button>
+                            <button class="key-btn" data-key="2">2</button>
+                            <button class="key-btn" data-key="3">3</button>
+                        </div>
+                        <div class="keypad-row">
+                            <button class="key-btn" data-key="4">4</button>
+                            <button class="key-btn" data-key="5">5</button>
+                            <button class="key-btn" data-key="6">6</button>
+                        </div>
+                        <div class="keypad-row">
+                            <button class="key-btn" data-key="7">7</button>
+                            <button class="key-btn" data-key="8">8</button>
+                            <button class="key-btn" data-key="9">9</button>
+                        </div>
+                        <div class="keypad-row">
+                            <button class="key-btn key-clear" data-key="clear">✕</button>
+                            <button class="key-btn" data-key="0">0</button>
+                            <button class="key-btn key-del" data-key="del">⌫</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== PAGE 3: LETTER ===================== -->
+    <section class="page hidden-page" id="page-letter">
+        <div class="landing-bg" id="letter-bg"></div>
+        <div class="landing-overlay"></div>
+        <div class="letter-container">
+            <div class="letter-paper">
+                <div class="letter-deco deco-tl">☁️</div>
+                <div class="letter-deco deco-br">🐾</div>
+                <div class="letter-stamp" id="letter-stamp">MAY 4, 2025</div>
+                <div class="letter-lines">
+                    <h3 class="letter-greeting" id="letter-greeting">Dear My Baby</h3>
+                    <div class="letter-body-text" id="letter-body"></div>
+                    <p class="letter-sig" id="letter-sig"></p>
+                </div>
+                <button class="next-btn" id="letter-next-btn">next →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== PAGE 4: PHOTO COLLAGE ===================== -->
+    <section class="page hidden-page" id="page-collage">
+        <div class="landing-bg" id="collage-bg"></div>
+        <div class="landing-overlay collage-overlay"></div>
+        <div class="collage-content">
+            <p class="collage-label" id="collage-label">for us, always</p>
+            <h2 class="collage-title" id="collage-title">Photo Collage</h2>
+            <p class="collage-subtitle" id="collage-subtitle">Today you reminded me how much I love you, how blessed I
+                am to call you mine.</p>
+            <div class="collage-actions">
+                <button class="collage-btn secondary" id="btn-letter-back">← back</button>
+            </div>
+            <div class="polaroid-grid" id="polaroid-grid">
+                <!-- Photos injected by JS -->
+            </div>
+        </div>
+
+        <!-- Lightbox Modal -->
+        <div id="lightbox" class="lightbox-modal">
+            <div class="landing-bg" id="lightbox-bg"></div>
+            <div class="landing-overlay"></div>
+            <span class="lightbox-close" id="lightbox-close">&times;</span>
+            <img class="lightbox-content" id="lightbox-img">
+            <div id="lightbox-caption"></div>
+        </div>
+    </section>
+
+    </section>
+
+
+
+    <!-- Music Control -->
+    <div class="music-player-widget">
+        <div class="music-control" id="music-control" title="Toggle Music">
+            <span id="music-icon">🎵</span>
+        </div>
+        <div class="volume-slider-container">
+            <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.7">
+        </div>
+    </div>
+
+    <!-- Hidden Audio Player -->
+    <audio id="bg-music" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
